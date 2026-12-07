@@ -27,6 +27,10 @@ STEPS=20000 bash train/train_act.sh
 - **확인하지 못함**: `setup_env.sh`의 pip 설치 단계를 완전히 새로운 컴퓨터에서 처음부터 돌려 보지는 않았습니다. 안 되면 `train/requirements-train.txt`의 버전 고정을 확인하고 이슈로 알려 주세요.
 - **확인하지 못함**: 이 데이터로 학습한 정책이 실제 로봇에서 장신구를 거는지는 아직 시험하지 않았습니다. 이전에 16개 에피소드로 3,000스텝 학습한 시험 모델은 손실이 10.2에서 0.71까지 내려갔고, 로봇은 팔을 뻗는 동작까지만 보였습니다.
 
+## 데이터 더 모으기 (Docker + Cyclo Intelligence)
+
+새 로봇 세트나 다른 컴퓨터에서 리더-팔로워로 에피소드를 더 모으는 방법은 [`collection/README.md`](collection/README.md)에 있습니다. 보드·카메라 자동 감지, 손목 오프셋 측정, 터미널별 실행 스크립트(`collection/run.sh`), 단계 안내·녹화 도구를 포함합니다.
+
 ## 학습한 모델을 로봇에서 쓰기
 
 1. 로봇 PC(ROS 2 Jazzy, `physical_ai_server` 빌드)로 `pretrained_model` 폴더를 복사합니다.
