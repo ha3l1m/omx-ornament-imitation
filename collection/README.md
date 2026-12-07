@@ -12,8 +12,12 @@
 ```bash
 cd ~
 git clone https://github.com/ha3l1m/omx-ornament-imitation.git
-git clone https://github.com/ROBOTIS-GIT/open_manipulator.git              # 검증: 5.1.4-11-gcb94689
-git clone --recursive https://github.com/ROBOTIS-GIT/cyclo_intelligence.git # 검증: 9d6fa54
+# ROBOTIS 저장소는 검증한 커밋으로 고정합니다 (최신 main은 패치나 컨테이너 이미지가 다를 수 있음)
+git clone https://github.com/ROBOTIS-GIT/open_manipulator.git
+git -C open_manipulator checkout cb94689            # 5.1.4-11, 이미지 robotis/open-manipulator:5.1.4
+git clone https://github.com/ROBOTIS-GIT/cyclo_intelligence.git
+git -C cyclo_intelligence checkout 9d6fa54          # 이미지 robotis/cyclo-intelligence:1.5.1
+git -C cyclo_intelligence submodule update --init --recursive
 ```
 
 컨테이너를 처음 만듭니다 (이미지를 받느라 오래 걸립니다).
@@ -72,6 +76,10 @@ collection/run.sh apply               # open_manipulator에 포트 인자 패치
 - 웹 UI를 쓸 때는 Task Information 세 칸을 `device.env`와 **똑같이** 맞춥니다(`Use server info` 버튼을 눌러도 됨). 다르면 다른 폴더에 저장됩니다.
 - Task Num + Task Name이 데이터셋 폴더 하나입니다. 같은 값이면 에피소드가 0, 1, 2 …로 이어서 쌓입니다.
 - `recorder`가 켜져 있으면 저장된 에피소드마다 장신구 구성(4개/6개)을 `ornament_config.csv`에 기록합니다(웹 UI로 저장해도 기록).
+
+**여러 사람이 각자 모을 때**
+- 로봇 세트마다 관절 영점과 움직임이 달라서, 세트별로 **Task Num을 다르게** 해 주세요(예: 세트 A는 `TASK_NUM=1`, 세트 B는 `TASK_NUM=2`). 같은 Task Name이라도 폴더가 나뉘어 나중에 어느 로봇 데이터인지 구분됩니다.
+- 수집 데이터는 각자 PC에만 쌓입니다(git 대상 아님). 합칠 때는 폴더째 모아서 변환합니다.
 
 **이 데이터셋의 규칙** (`omx_f_ornament_hang_blue2`)
 - 거는 곳은 항상 **맨 오른쪽 파란 티**.
