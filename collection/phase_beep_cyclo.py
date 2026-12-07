@@ -31,6 +31,9 @@ TASK_NAME = os.environ.get("TASK_NAME", "omx_f_ornament_hang_blue2")
 TASK_INSTRUCTION = os.environ.get(
     "TASK_INSTRUCTION",
     "pick up the ornament from the mat and hang it on the rightmost blue peg of the tree")
+# Korean name of the target peg, taken from the instruction so the on-screen text always matches it
+PEG_KO = next((ko for en, ko in (("rightmost", "맨 오른쪽"), ("leftmost", "맨 왼쪽"), ("middle", "가운데"))
+               if en in TASK_INSTRUCTION), "지시문의")
 # ornament setups on the mat; pick with "4"/"6" + Enter. Logged per saved episode.
 CONFIGS = {"4": "원형 2 + 하트 2", "6": "원형 3 + 하트 3"}
 DATASET_DIR = f"/workspace/rosbag2/Task_{TASK_NUM}_{TASK_NAME}_MCAP"
@@ -48,7 +51,7 @@ STEPS = {
     "대기": (BLUE, "대기",
              f"매트에 {{setup}}, 팔로워는 접힌 자세. 준비되면 [Enter] = 시연(녹화) 시작", 2),
     "시연": (GREEN, "시연 (녹화 중)",
-             "리더로 장신구를 집어 맨 오른쪽 파란 티에 거세요. 팔을 접은 뒤 [Enter] = 저장   r+[Enter] = 버리기", 1),
+             f"리더로 장신구를 집어 {PEG_KO} 파란 티에 거세요. 팔을 접은 뒤 [Enter] = 저장   r+[Enter] = 버리기", 1),
     "저장": (RED, "저장 중", "움직이지 말고 기다리세요 (끝나면 자동으로 리셋)", 1),
     "리셋": (YELLOW, "리셋",
              f"리더는 가만히. 건 장신구를 빼서 매트의 새 위치에 ({{setup}}). {RESET_S}초 뒤 자동으로 대기 (Enter = 바로 대기)", 2),
